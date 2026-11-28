@@ -1,0 +1,509 @@
+{
+ "constants": {
+  "cap_lots": 5,
+  "dt_min": 1.0,
+  "gamma": 0.1,
+  "gamma_T": 0.02,
+  "jump_threshold": 0.02,
+  "lot": 10,
+  "n_markets": 40,
+  "p_nodes": 101,
+  "persistence_horizon_min": 60,
+  "poll_close_bump": {
+   "lag_min": 2.0,
+   "mass": 3.0,
+   "sd_min": 5.0
+  },
+  "rho": [
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.35,
+   0.55,
+   0.8,
+   1.0
+  ],
+  "taker_fee": 0.07
+ },
+ "evaluation": {
+  "also_reported": [
+   "contracts",
+   "peak collateral",
+   "P&L before / after each market's scheduled close"
+  ],
+  "benchmarks": [
+   "Feil-Nendel (same solve, no event terms)",
+   "event-aware with phi = 1"
+  ],
+  "primary": "1-minute-candle replay of the public trade tape, fill rule 'base', flattened at the window end with the taker fee, summed over the markets below",
+  "secondary": [
+   "no-improve",
+   "2c-through",
+   "quarter",
+   "stale-2min",
+   "order-book replay against the recorder's tape (queue at our price = displayed depth ahead; fills only once that is exhausted)"
+  ],
+  "window": "2026-10-31 00:00 ET .. 2026-11-04 12:00 ET",
+  "window_unix": [
+   1793419200,
+   1793811600
+  ]
+ },
+ "frozen_at_utc": "2026-10-29T23:57:36+00:00",
+ "markets": [
+  {
+   "schedule_unix": [
+    1793746800,
+    1793750400,
+    1793752200.0,
+    1793754000,
+    1793755800.0,
+    1793757600,
+    1793761200,
+    1793764800,
+    1793768400
+   ],
+   "state": null,
+   "ticker": "CONTROLH-2026-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "TX",
+   "ticker": "SENATETX-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793746800,
+    1793750400,
+    1793752200.0,
+    1793754000,
+    1793755800.0,
+    1793757600,
+    1793761200,
+    1793764800,
+    1793768400
+   ],
+   "state": null,
+   "ticker": "KXBALANCEPOWERCOMBO-27FEB-RR"
+  },
+  {
+   "schedule_unix": [
+    1793764800
+   ],
+   "state": "CA",
+   "ticker": "KXGOVCA-26-SHIL"
+  },
+  {
+   "schedule_unix": [
+    1793746800,
+    1793750400,
+    1793752200.0,
+    1793754000,
+    1793755800.0,
+    1793757600,
+    1793761200,
+    1793764800,
+    1793768400
+   ],
+   "state": null,
+   "ticker": "CONTROLS-2026-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "MI",
+   "ticker": "SENATEMI-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "TX",
+   "ticker": "GOVPARTYTX-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "ME",
+   "ticker": "SENATEME-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793752200.0
+   ],
+   "state": "OH",
+   "ticker": "SENATEOHS-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "NY",
+   "ticker": "GOVPARTYNY-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793750400
+   ],
+   "state": "SC",
+   "ticker": "SENATESC-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793752200.0
+   ],
+   "state": "OH",
+   "ticker": "GOVPARTYOH-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "MN",
+   "ticker": "SENATEMN-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "KS",
+   "ticker": "SENATEKS-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "IA",
+   "ticker": "SENATEIA-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793750400
+   ],
+   "state": "FL",
+   "ticker": "GOVPARTYFL-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793752200.0
+   ],
+   "state": "NC",
+   "ticker": "SENATENC-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "MA",
+   "ticker": "GOVPARTYMA-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "TX",
+   "ticker": "HOUSETX15-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "NE",
+   "ticker": "SENATENE-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "NH",
+   "ticker": "SENATENH-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793768400
+   ],
+   "state": "AK",
+   "ticker": "SENATEAK-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793750400
+   ],
+   "state": "FL",
+   "ticker": "SENATEFLS-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793746800,
+    1793750400,
+    1793752200.0,
+    1793754000,
+    1793755800.0,
+    1793757600,
+    1793761200,
+    1793764800,
+    1793768400
+   ],
+   "state": null,
+   "ticker": "KXDSENATESEATS-27-ABOVE52"
+  },
+  {
+   "schedule_unix": [
+    1793750400
+   ],
+   "state": "GA",
+   "ticker": "GOVPARTYGA-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793750400
+   ],
+   "state": "GA",
+   "ticker": "SENATEGA-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "IA",
+   "ticker": "GOVPARTYIA-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793764800
+   ],
+   "state": "CA",
+   "ticker": "GOVPARTYCA-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793764800
+   ],
+   "state": "CA",
+   "ticker": "KXCAWEALTHTAX-26"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "MN",
+   "ticker": "KXHOUSERACE-MN05-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793761200
+   ],
+   "state": "NV",
+   "ticker": "GOVPARTYNV-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "NY",
+   "ticker": "KXATTYGENNY-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "MI",
+   "ticker": "KXMISENATE-26-MROG"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "ME",
+   "ticker": "KXMESENATEPERSON-26-SCOL"
+  },
+  {
+   "schedule_unix": [
+    1793746800,
+    1793750400,
+    1793752200.0,
+    1793754000,
+    1793755800.0,
+    1793757600,
+    1793761200,
+    1793764800,
+    1793768400
+   ],
+   "state": null,
+   "ticker": "KXDHOUSESEATS-27-249"
+  },
+  {
+   "schedule_unix": [
+    1793754000
+   ],
+   "state": "MS",
+   "ticker": "SENATEMS-26-D"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "AZ",
+   "ticker": "GOVPARTYAZ-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793757600
+   ],
+   "state": "WI",
+   "ticker": "GOVPARTYWI-26-R"
+  },
+  {
+   "schedule_unix": [
+    1793746800,
+    1793750400,
+    1793752200.0,
+    1793754000,
+    1793755800.0,
+    1793757600,
+    1793761200,
+    1793764800,
+    1793768400
+   ],
+   "state": null,
+   "ticker": "KXRHOUSESEATS-27-220"
+  },
+  {
+   "schedule_unix": [
+    1793761200
+   ],
+   "state": "ID",
+   "ticker": "SENATEID-26-TACH"
+  }
+ ],
+ "model": "apma4903 research/event-aware: single-contract Bellman solve, mixture kernel, partial persistence (sec. 3.6), withdrawal allowed; only poll closings are scheduled events",
+ "parameters": {
+  "A": 0.00015812368214737865,
+  "fill_points": [
+   [
+    0.01,
+    0.00019368284470371245
+   ],
+   [
+    0.02,
+    6.42677079088654e-05
+   ],
+   [
+    0.03,
+    3.0186953553377513e-05
+   ],
+   [
+    0.05,
+    1.407486542132241e-05
+   ],
+   [
+    0.08,
+    9.653205224440774e-06
+   ]
+  ],
+  "jumps": 156,
+  "k": 39.834304635829106,
+  "lambda_u": 5.585946046206516e-05,
+  "market_minutes": 2792723,
+  "phi": 0.7096497498213009,
+  "phi_n": 154,
+  "sbar": 0.002993213104155962,
+  "weights": [
+   0.23717948717948717,
+   0.4935897435897436,
+   0.10897435897435898,
+   0.10256410256410256,
+   0.02564102564102564,
+   0.03205128205128205,
+   0.0,
+   0.0
+  ]
+ },
+ "policy_sha256": {
+  "Feil-Nendel": {
+   "all": "72e4494047930ed5b0bdfdeb80f1ce90f7a0923200092f30c7f921115effb723"
+  },
+  "event-aware": {
+   "1793746800,1793750400,1793752200,1793754000,1793755800,1793757600,1793761200,1793764800,1793768400": "3061afedf945a4c9edfc2f896ff702f762c7be582773d09a8c8f206353c9f482",
+   "1793750400": "c38301dfd753bc0d44cadbe166d7ac81b367d36c3257d10a4e2a204eab188f1e",
+   "1793752200": "ac61f9696fc1ace3b976a88cb1a33d9bb5efcb53156e6f870a97ae5e54dbf633",
+   "1793754000": "826b8bd7bb3b8a6b9f07a206ccbee3c281637e32d550a7353d27f8f336951524",
+   "1793757600": "bd2ac4488c49773b20a137d371a3750c27566449483d62fe94170bcd30ec4103",
+   "1793761200": "9d30cb724ba9b81d215b80b7bd4608abd9ef9b311c58d5acea68427b68eea73f",
+   "1793764800": "0f7f8850a70cb9e1321071fe8745e9ca2f89e9bcd12d8446b2b2ce1ba2987aa2",
+   "1793768400": "d4ad136dacf6f0884d28c26a75db5afd47cf7f05e14382e1ec4d54ea7694b81b"
+  },
+  "event-aware, phi = 1": {
+   "1793746800,1793750400,1793752200,1793754000,1793755800,1793757600,1793761200,1793764800,1793768400": "0942729b0e54817bf6fba05f22df35eef7cff11690022d7c8c96f24f7bf8ab11",
+   "1793750400": "62ed1b1e451ae168dc4cc30db8956946bf59cca3d48aa308e7e238c70bcf90fd",
+   "1793752200": "e0627ec7d5ce62b054f6aaa9a286af8c2f85d56fab673e8ca3a2c1a62e6c0cd4",
+   "1793754000": "6d14a49bfe669c026340567aa5978b722665c1d255843696abd67c0471fb0237",
+   "1793757600": "8dd27dcf410a3cd788a08a56f841c84c8bc53d6959293596347095eb6bff5aea",
+   "1793761200": "79c9756f2782ba3a3375551b98565301c0fbb6c1279471cfba0aaa72f1895e84",
+   "1793764800": "cdb7058dc1f65b92dd3c3f02ab43aec9898e2adde9fd1529e7b0d767c26c8910",
+   "1793768400": "3ef4b757099d57f285e7bb27a31177112e8c1c52f3b4b0bd9c15a499648f652e"
+  }
+ },
+ "poll_close_et": {
+  "AK": 24,
+  "AL": 20,
+  "AR": 20.5,
+  "AZ": 21,
+  "CA": 23,
+  "CO": 21,
+  "CT": 20,
+  "DC": 20,
+  "DE": 20,
+  "FL": 19,
+  "GA": 19,
+  "HI": 24,
+  "IA": 21,
+  "ID": 22,
+  "IL": 20,
+  "IN": 18,
+  "KS": 20,
+  "KY": 18,
+  "LA": 21,
+  "MA": 20,
+  "MD": 20,
+  "ME": 20,
+  "MI": 20,
+  "MN": 21,
+  "MO": 20,
+  "MS": 20,
+  "MT": 22,
+  "NC": 19.5,
+  "ND": 21,
+  "NE": 21,
+  "NH": 20,
+  "NJ": 20,
+  "NM": 21,
+  "NV": 22,
+  "NY": 21,
+  "OH": 19.5,
+  "OK": 20,
+  "OR": 23,
+  "PA": 20,
+  "RI": 20,
+  "SC": 19,
+  "SD": 21,
+  "TN": 20,
+  "TX": 20,
+  "UT": 22,
+  "VA": 19,
+  "VT": 19,
+  "WA": 23,
+  "WI": 21,
+  "WV": 19.5,
+  "WY": 21
+ },
+ "train_window_unix": [
+  1788235200,
+  1793152800
+ ]
+}

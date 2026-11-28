@@ -1,0 +1,5 @@
+tables/
+__pycache__/
+.venv/
+*.pyc
+house8.json
