@@ -1,6 +1,6 @@
 # Oracle of Kalshi: code and data for the slides
 
-The solver, the two live demos and the data they read, from the APMA4903 talk *Oracle of Kalshi: Event-aware Market Making in Prediction Markets*. Everything here runs top to bottom on a fresh clone.
+The solver, the two live demos and the data they read, plus the nugget 1 experiments, from the APMA4903 talk *Oracle of Kalshi: Event-aware Market Making in Prediction Markets*. Everything here runs top to bottom on a fresh clone.
 
 Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Run every command from the repository root.
 
@@ -42,6 +42,24 @@ It reads two data files:
 ## 4. Election-night results
 
 [`research/election_2026/RESULTS.md`](research/election_2026/RESULTS.md) holds the scored live run and the order-book replay results quoted on the slides.
+
+## 5. Nugget 1: the cost of using the wrong k (Sarah Kamdem)
+
+[`nugget_1/`](nugget_1/) holds the numerical validation and robust calibration from Sarah's slides. It reads no data: every input is a fixed parameter in the code, and the simulations use seed 20261014. [`monte_carlo.py`](nugget_1/monte_carlo.py) is the shared grid solver, fixed-policy evaluator and path simulator; the two experiments import it.
+
+The loss identity (slides "Do the two loss estimates agree?" and "Are the results stable?", about 1 minute): with the true k = 20, it compares the backward-evaluated loss of quoting with k̂ = 10, 15, 20, 25 or 30 against the Hamiltonian gaps summed over simulated paths, then refines the time step and the path count:
+
+```
+uv run --project python --with matplotlib python nugget_1/fn_loss_validation.py
+```
+
+The robust choice of k̂ (slides "Choosing k̂ when the true k is unknown" and "A robust choice is not necessarily the midpoint", about 1½ minutes): it computes the loss for every true k and assumed k̂ from 15 to 25 in steps of 0.5, then picks the k̂ with the smallest worst-case loss (k̂ = 19, worst-case loss 0.01556):
+
+```
+uv run --project python --with matplotlib python nugget_1/fn_robust_k.py
+```
+
+Each writes its JSON and figures to [`nugget_1/results/`](nugget_1/results/), which already holds the outputs shown on the slides. Re-running reproduces both JSON files exactly.
 
 ## Also linked from the slides
 
