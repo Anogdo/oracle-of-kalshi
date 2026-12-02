@@ -61,6 +61,12 @@ uv run --project python --with matplotlib python nugget_1/fn_robust_k.py
 
 Each writes its JSON and figures to [`nugget_1/results/`](nugget_1/results/), which already holds the outputs shown on the slides. Re-running reproduces both JSON files exactly.
 
-## Also linked from the slides
+## 6. Nugget 3: quote widening under unscheduled news (Haonan Gong)
 
-Haonan Gong's numerical check for nugget 3, a standalone script with no inputs: [Haonan_Nugget3_Numeric_Check.py](https://github.com/Anogdo/apma4903/blob/34899058f8ac85501571a42ae871c9a2b237da48/research/event-aware/simulation/Haonan_Nugget3_Numeric_Check.py).
+[`Haonan_Nugget3_Numeric_Check.py`](nugget_3/Haonan_Nugget3_Numeric_Check.py) reproduces the 31-quote comparison in Nugget 3. It uses Python 3.9+ and the standard library. All synthetic inputs are defined in the script.
+
+```sh
+python nugget_3/Haonan_Nugget3_Numeric_Check.py
+```
+
+The script checks the 55¢/56¢ tie at approximately 0.515711 news arrivals per model time unit. With a news arrival rate of 0.52, the best posted ask is 56¢ under full persistence and 55¢ under 71% persistence.
